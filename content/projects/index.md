@@ -1,3 +1,3 @@
 ---
-title: โปรเจกต์
+title: Projects
 ---

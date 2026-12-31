@@ -1,5 +1,6 @@
 ---
-title: ปล่อยเวอร์ชันให้ปลอดภัย
+title: Safe releases
+aliases: [notes/ปล่อยเวอร์ชันให้ปลอดภัย]
 tags: [ทำแอป, deploy, vercel, github]
 ---
 
@@ -28,7 +29,7 @@ tags: [ทำแอป, deploy, vercel, github]
 
 ## เครื่องจริงไม่เหมือนเครื่องเรา
 
-ใน monorepo เคยมี NestJS สองชุดจากคนละโฟลเดอร์จน API ล่มบน Vercel ให้จุดเริ่มเซิร์ฟเวอร์ใช้แพ็กเกจที่เดียวกับแอป และดู [[หาสาเหตุให้ถึงต้นตอ]] เรื่อง log
+ใน monorepo เคยมี NestJS สองชุดจากคนละโฟลเดอร์จน API ล่มบน Vercel ให้จุดเริ่มเซิร์ฟเวอร์ใช้แพ็กเกจที่เดียวกับแอป และดู [[Finding the root cause]] เรื่อง log
 
 ## เมื่อ repo เป็น private
 

@@ -1,5 +1,6 @@
 ---
-title: เอกสาร MCP และ Entra ID
+title: MCP and Entra ID docs
+aliases: [sources/เอกสาร MCP และ Entra ID]
 tags: [แหล่งข้อมูล, mcp, entra-id]
 ---
 
@@ -24,4 +25,4 @@ tags: [แหล่งข้อมูล, mcp, entra-id]
 
 - [รายงาน AADSTS9010010 และวิธีแก้](https://github.com/anthropics/claude-ai-mcp/issues/977) เป็นรายงานจากผู้ใช้ ไม่ใช่เอกสารของ Microsoft
 
-ใช้อ้างอิงใน [[MCP ล็อกอินผ่าน Entra ID]] และ [[ตั้งค่า Entra ID ให้ MCP server]]
+ใช้อ้างอิงใน [[MCP login with Entra ID]] และ [[Set up Entra ID for an MCP server]]

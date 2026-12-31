@@ -363,8 +363,18 @@ async function mountHome(article) {
   }
 }
 
+// ---------- ปุ่มสุ่มอ่านโน้ตใน footer ----------
+async function mountRandom() {
+  const link = document.querySelector(".foot-random")
+  if (!link) return
+  const here = slugOf(location.pathname)
+  const notes = Object.keys(await fetchData).filter((k) => /^notes\/(?!index$)/.test(k) && k.toLowerCase() !== here)
+  if (notes.length) link.href = BASE + encodeURI(notes[Math.floor(Math.random() * notes.length)])
+}
+
 // ---------- เริ่มทำงานทุกครั้งที่เปลี่ยนหน้า ----------
 function mount() {
+  mountRandom()
   const article = document.querySelector(".center article")
   if (!article || article.dataset.mounted) return
   article.dataset.mounted = "1"

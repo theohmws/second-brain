@@ -1,5 +1,6 @@
 ---
-title: MCP ล็อกอินผ่าน Entra ID
+title: MCP login with Entra ID
+aliases: [notes/MCP ล็อกอินผ่าน Entra ID]
 tags: [บทเรียน, mcp, entra-id, oauth]
 cssclasses: [lesson, scene-entra-mcp-pkce]
 enableToc: false
@@ -108,6 +109,6 @@ Authorization: Bearer <access-token>
 
 ---
 
-พร้อมทำจริงแล้วไปต่อที่ [[ตั้งค่า Entra ID ให้ MCP server]] ซึ่งมีค่าที่ต้องกรอก โค้ด client และจุดที่มักพลาด
+พร้อมทำจริงแล้วไปต่อที่ [[Set up Entra ID for an MCP server]] ซึ่งมีค่าที่ต้องกรอก โค้ด client และจุดที่มักพลาด
 
-ที่มา: [[เอกสาร MCP และ Entra ID]]
+ที่มา: [[MCP and Entra ID docs]]

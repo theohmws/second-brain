@@ -1,6 +1,6 @@
 extends: default
 configuration:
-  pageTitle: สมองที่สอง
+  pageTitle: Second Brain
   locale: th-TH
   baseUrl: theohmws.github.io/second-brain
   analytics: null
@@ -49,4 +49,4 @@ plugins:
         Discord Community: null
   - source: "@quartz-community/breadcrumbs"
     options:
-      rootName: หน้าแรก
+      rootName: Home

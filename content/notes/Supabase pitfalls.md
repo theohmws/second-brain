@@ -1,5 +1,6 @@
 ---
-title: ใช้ Supabase ให้ไม่พลาด
+title: Supabase pitfalls
+aliases: [notes/ใช้ Supabase ให้ไม่พลาด]
 tags: [ทำแอป, supabase, ฐานข้อมูล]
 ---
 
@@ -27,10 +28,10 @@ SQL ที่มีคำสั่งลบทำให้ตัวเชื่�
 
 ตารางใน schema `public` เข้าถึงผ่าน REST ได้ จึงต้องเปิดการป้องกันระดับแถว (RLS) ทุกตาราง ทำในไฟล์ migration ไม่ใช่แค่ใน dashboard และมีเทสต์ที่ล้มเมื่อมีตารางที่ไม่เปิด
 
-ลำดับการแก้ฐานข้อมูลจริงอยู่ใน [[แก้ฐานข้อมูลจริงให้ปลอดภัย]]
+ลำดับการแก้ฐานข้อมูลจริงอยู่ใน [[Safe database changes]]
 
 ## รหัสลับ
 
-ให้ใส่ใน Secrets เอง ไม่ส่งในแชต อ่านต่อใน [[ความปลอดภัยของแอปเล็ก]]
+ให้ใส่ใน Secrets เอง ไม่ส่งในแชต อ่านต่อใน [[Security for small apps]]
 
 ที่มา: ประสบการณ์ทำแอปจริง และ [เอกสาร Supabase เรื่อง select](https://supabase.com/docs/reference/javascript/v1/select)

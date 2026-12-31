@@ -1,5 +1,6 @@
 ---
-title: แจก iOS Shortcut ให้คนอื่นใช้
+title: Sharing an iOS Shortcut
+aliases: [notes/แจก iOS Shortcut ให้คนอื่นใช้]
 tags: [ทำแอป, ios, shortcut]
 ---
 
@@ -19,5 +20,9 @@ tags: [ทำแอป, ios, shortcut]
 
 - **ค้นรูปทั้งเครื่อง:** ติดข้อจำกัดเรื่องแชร์ข้อมูลจำนวนมาก แยกค้นทีละอัลบั้มแก้ได้
 - **โทเคน:** ห้ามฝังในไฟล์ที่แชร์ ให้ถามตอนติดตั้ง
+
+ตัวอย่างหน้าติดตั้งที่ให้ผู้ใช้สร้างโทเคนเอง แล้ววางตอนแอปคำสั่งลัดถาม
+
+![หน้าติดตั้ง Shortcut ที่ปิดโทเคนด้วยโมเสก](images/shortcut-token.png)
 
 ที่มา: ประสบการณ์ทำแอปจริง และ [Apple เรื่องคำสั่ง shortcuts](https://support.apple.com/guide/shortcuts-mac/run-shortcuts-from-the-command-line-apd455c82f02/mac)

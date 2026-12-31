@@ -120,6 +120,15 @@
   white-space: nowrap;
 }
 
+// ตราฝักถั่วหน้าชื่อเว็บ
+@mixin pod {
+  content: "";
+  width: 2.5rem;
+  height: 1.125rem;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 36"><rect width="80" height="36" rx="18" fill="%23317a45"/><g fill="%23e9c85e"><circle cx="18" cy="18" r="11"/><circle cx="40" cy="18" r="11"/><circle cx="62" cy="18" r="11"/></g></svg>')
+    center / contain no-repeat;
+}
+
 // ---------- ตัวอักษร ภาษาไทยมีสระบนล่าง จึงต้องการระยะบรรทัดมากกว่าภาษาอังกฤษ ----------
 article p,
 article li {
@@ -194,11 +203,7 @@ a:focus-visible {
     color: var(--dark);
 
     &::before {
-      content: "";
-      width: 2.5rem;
-      height: 1.125rem;
-      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 36"><rect width="80" height="36" rx="18" fill="%23317a45"/><g fill="%23e9c85e"><circle cx="18" cy="18" r="11"/><circle cx="40" cy="18" r="11"/><circle cx="62" cy="18" r="11"/></g></svg>')
-        center / contain no-repeat;
+      @include pod;
     }
   }
 }
@@ -440,6 +445,11 @@ li.section-li {
 }
 
 // ---------- เนื้อหาในโน้ต ----------
+article img {
+  border-radius: var(--radius-xl);
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+
 .tags a.internal.tag-link {
   @include badge;
   margin: 0;
@@ -498,8 +508,96 @@ blockquote {
 }
 
 footer {
-  font-size: 0.875rem;
+  margin: 3rem 0 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--lightgray);
   color: var(--gray);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  opacity: 1;
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: var(--dark);
+    font-weight: 400;
+
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  .foot-main,
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 3rem;
+  }
+
+  .foot-main {
+    justify-content: space-between;
+  }
+
+  .foot-brand {
+    flex: 1 1 16rem;
+    max-width: 24rem;
+  }
+
+  .foot-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+
+    &::before {
+      @include pod;
+    }
+  }
+
+  .foot-random {
+    @include button;
+    margin-top: 0.75rem;
+
+    &:hover {
+      color: var(--dark);
+    }
+  }
+
+  nav ul {
+    display: block;
+    min-width: 7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav li a {
+    display: block;
+    padding: 0.125rem 0;
+
+    @media (pointer: coarse) {
+      padding: 0.5rem 0;
+    }
+  }
+
+  .foot-head {
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .foot-credit {
+    margin-top: 1.5rem;
+    font-size: 0.75rem;
+
+    a {
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+  }
 }
 
 // ---------- บทเรียนแบบภาพเคลื่อนไหวและหน้าแรก ----------

@@ -1,5 +1,6 @@
 ---
-title: รับเงินผ่าน Stripe ในไทย
+title: Stripe payments in Thailand
+aliases: [notes/รับเงินผ่าน Stripe ในไทย]
 tags: [ทำแอป, stripe, รายได้]
 ---
 
@@ -23,6 +24,6 @@ tags: [ทำแอป, stripe, รายได้]
 ## เรื่องอื่น
 
 - เปิดบัญชีแบบบุคคลธรรมดาได้ ไม่ต้องมีบริษัท
-- ถ้าระบบจ่ายเงินยังไม่พร้อม ให้ซ่อนด้วยสวิตช์ในโค้ด ตามที่เขียนใน [[ปล่อยเวอร์ชันให้ปลอดภัย]]
+- ถ้าระบบจ่ายเงินยังไม่พร้อม ให้ซ่อนด้วยสวิตช์ในโค้ด ตามที่เขียนใน [[Safe releases]]
 
 ที่มา: ประสบการณ์ทำแอปจริง, [ราคา Stripe ไทย](https://stripe.com/en-th/pricing) และ [เอกสาร PromptPay](https://docs.stripe.com/payments/promptpay)

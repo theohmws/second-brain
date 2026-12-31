@@ -1,5 +1,6 @@
 ---
-title: ออกแบบข้อมูลจากความหมาย
+title: Model data by meaning
+aliases: [notes/ออกแบบข้อมูลจากความหมาย]
 tags: [ทำแอป, ออกแบบ, ฐานข้อมูล]
 ---
 

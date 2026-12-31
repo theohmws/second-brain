@@ -1,5 +1,6 @@
 ---
-title: เอกสาร Claude Code
+title: Claude Code docs
+aliases: [sources/เอกสาร Claude Code]
 tags: [แหล่งข้อมูล, claude-code]
 ---
 
@@ -7,4 +8,4 @@ tags: [แหล่งข้อมูล, claude-code]
 
 - [Advisor](https://code.claude.com/docs/en/advisor)
 
-ใช้อ้างอิงใน [[แบ่งงานตามโมเดล]], [[Subagent]] และ [[Hook]]
+ใช้อ้างอิงใน [[Split work by model]], [[Subagent]] และ [[Hook]]

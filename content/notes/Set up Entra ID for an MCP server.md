@@ -1,9 +1,10 @@
 ---
-title: ตั้งค่า Entra ID ให้ MCP server
+title: Set up Entra ID for an MCP server
+aliases: [notes/ตั้งค่า Entra ID ให้ MCP server]
 tags: [mcp, entra-id, oauth]
 ---
 
-ค่าที่ต้องตั้งเพื่อให้ Entra ID ออก token ให้ MCP endpoint พร้อมโค้ด client ที่ใช้ PKCE ดูภาพรวมทีละขั้นได้ที่ [[MCP ล็อกอินผ่าน Entra ID]]
+ค่าที่ต้องตั้งเพื่อให้ Entra ID ออก token ให้ MCP endpoint พร้อมโค้ด client ที่ใช้ PKCE ดูภาพรวมทีละขั้นได้ที่ [[MCP login with Entra ID]]
 
 ข้อมูลตามเอกสาร ณ ธันวาคม 2026 อ้างอิงสเปก MCP ฉบับ 2026-07-28
 
@@ -174,4 +175,4 @@ console.log(response.status, await response.text())
 - [ ] ใช้ token ที่ไม่มี `mcp.access` แล้วได้ 403
 - [ ] log ไม่มี token, code หรือ verifier
 
-ที่มา: [[เอกสาร MCP และ Entra ID]]
+ที่มา: [[MCP and Entra ID docs]]

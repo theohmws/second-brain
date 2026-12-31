@@ -1,5 +1,6 @@
 ---
-title: ชั้นตัดสินใจ
+title: Decision layer
+aliases: [notes/ชั้นตัดสินใจ]
 tags: [บทเรียน, โมเดลในเครื่อง]
 cssclasses: [lesson, scene-confidence-line]
 enableToc: false
@@ -29,4 +30,4 @@ enableToc: false
 
 ---
 
-เป็นส่วนต่อขยายของ [[แบ่งงานตามโมเดล]] และเรียกใช้ผ่าน [[Hook]] ได้
+เป็นส่วนต่อขยายของ [[Split work by model]] และเรียกใช้ผ่าน [[Hook]] ได้

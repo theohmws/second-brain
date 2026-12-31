@@ -1,5 +1,6 @@
 ---
-title: ส่งอีเมลจากแอป
+title: Sending app email
+aliases: [notes/ส่งอีเมลจากแอป]
 tags: [ทำแอป, อีเมล, supabase]
 ---
 
@@ -20,6 +21,6 @@ tags: [ทำแอป, อีเมล, supabase]
 
 ## อีเมลที่ไม่จำเป็น
 
-อีเมลสรุปหรืออีเมลที่ไม่จำเป็นต่อการใช้งาน ให้ผู้ใช้เปิดเอง เหตุผลอยู่ใน [[PDPA สำหรับแอปเล็ก]]
+อีเมลสรุปหรืออีเมลที่ไม่จำเป็นต่อการใช้งาน ให้ผู้ใช้เปิดเอง เหตุผลอยู่ใน [[PDPA for small apps]]
 
 ที่มา: [Supabase เรื่อง SMTP](https://supabase.com/docs/guides/auth/auth-smtp) และ [Resend เรื่องโดเมนทดสอบ](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain)

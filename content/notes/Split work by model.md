@@ -1,5 +1,6 @@
 ---
-title: แบ่งงานตามโมเดล
+title: Split work by model
+aliases: [notes/แบ่งงานตามโมเดล]
 tags: [บทเรียน, claude-code]
 cssclasses: [lesson, scene-model-team]
 enableToc: false
@@ -39,4 +40,4 @@ Sonnet แก้อีกครั้งตามความเห็น เท
 
 **ถามที่ปรึกษาเมื่อไร:** ก่อนเริ่มแผน, เมื่อเจอข้อผิดพลาดเดิมสองครั้ง และก่อนบอกว่างานเสร็จ
 
-คำถามเล็กๆ ที่มีคำตอบตายตัวเหมาะกับ [[ชั้นตัดสินใจ]] ดูการใช้จริงใน [[ทีมโมเดลใน Claude Code]]
+คำถามเล็กๆ ที่มีคำตอบตายตัวเหมาะกับ [[Decision layer]] ดูการใช้จริงใน [[Model team in Claude Code]]
