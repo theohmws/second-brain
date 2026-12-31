@@ -5,31 +5,37 @@ configuration:
   baseUrl: theohmws.github.io/second-brain
   analytics: null
   theme:
+    # Tinysoy UI ชุดสี Edamame ลำดับฟอนต์จริงอยู่ใน custom.scss
     typography:
-      header: Anuphan
-      body: IBM Plex Sans Thai Looped
+      header:
+        name: IBM Plex Sans Thai
+        weights: [400, 500, 600, 700]
+      body:
+        name: IBM Plex Sans
+        weights: [400, 500, 600, 700]
+        includeItalic: false
       code: IBM Plex Mono
     colors:
       lightMode:
-        light: "#ffffff"
-        lightgray: "#e3e6e4"
-        gray: "#6d7672"
-        darkgray: "#333b38"
-        dark: "#13201b"
-        secondary: "#0b6b4f"
-        tertiary: "#d9572b"
-        highlight: rgba(11, 107, 79, 0.09)
-        textHighlight: "#ffe27a99"
+        light: "#fdfbf5"
+        lightgray: "#e3ddd1"
+        gray: "#685f53"
+        darkgray: "#191510"
+        dark: "#191510"
+        secondary: "#357426"
+        tertiary: "#196632"
+        highlight: "#f4efe3"
+        textHighlight: "#b98a0059"
       darkMode:
-        light: "#111715"
-        lightgray: "#2b3431"
-        gray: "#8b9691"
-        darkgray: "#d3dad7"
-        dark: "#f1f5f3"
-        secondary: "#63cba6"
-        tertiary: "#ff9468"
-        highlight: rgba(99, 203, 166, 0.12)
-        textHighlight: "#8a6d0088"
+        light: "#110f0c"
+        lightgray: "#292724"
+        gray: "#b1aa9c"
+        darkgray: "#f8f5ee"
+        dark: "#f8f5ee"
+        secondary: "#80bf59"
+        tertiary: "#e9c85e"
+        highlight: "#2c2822"
+        textHighlight: "#e9c85e4d"
 plugins:
   - source: "@quartz-community/tag-list"
     enabled: true

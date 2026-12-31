@@ -1,11 +1,20 @@
 // เปลี่ยนโน้ตที่มี cssclasses "lesson" และ "scene-<ชื่อ>" ให้เป็นบทเรียนแบบภาพเคลื่อนไหว
 // ข้อความของแต่ละขั้นมาจากหัวข้อ ## ในไฟล์ Markdown ไฟล์นี้มีเฉพาะภาพและส่วนที่กดลองได้
+// สีมาจาก class ใน custom.scss (c1-c5, on, bad, card, ink ฯลฯ) เพื่อให้ตามโหมดสว่างและมืด
 // ถ้า JavaScript ไม่ทำงาน ผู้อ่านยังอ่านโน้ตเต็มๆ ได้ตามปกติ
 
 const BASE = new URL("../../", import.meta.url).pathname
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches
 const eyes = (x, y, g = 8, r = 2.6) =>
-  `<circle cx="${x - g}" cy="${y}" r="${r}" fill="#13201b"/><circle cx="${x + g}" cy="${y}" r="${r}" fill="#13201b"/>`
+  `<circle cx="${x - g}" cy="${y}" r="${r}" class="ink"/><circle cx="${x + g}" cy="${y}" r="${r}" class="ink"/>`
+const bean = (x, y, rx, ry, cls) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" class="${cls}"/>`
+// ส่วนที่หรี่ลงมีแผ่นรองสีเดียวกับพื้น เส้นด้านหลังจึงไม่ทะลุขึ้นมา
+const fade = (inner, opacity) =>
+  (opacity < 1 ? `<g class="under">${inner.replace(/<text.*?<\/text>/g, "")}</g>` : "") + `<g opacity="${opacity}">${inner}</g>`
+const wire = (a, b, hit) =>
+  `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="wire${hit ? " hit" : ""}"/>`
+const mark = (x, y, ok, r = 12) =>
+  `<circle cx="${x}" cy="${y}" r="${r}" class="${ok ? "on" : "bad"}"/><path d="${ok ? `M${x - r / 2} ${y}l${r / 3} ${r * 0.4} ${r * 0.65}-${r * 0.75}` : `M${x - r * 0.4} ${y - r * 0.4}l${r * 0.8} ${r * 0.8}m0-${r * 0.8}l-${r * 0.8} ${r * 0.8}`}" class="mark"/>`
 
 function movePacket(stage, a, b) {
   const packet = stage.querySelector(".packet")
@@ -20,35 +29,30 @@ const AT = { you: [56, 176], sonnet: [180, 176], opus: [180, 58], haiku: [304, 9
 function drawTeam(s, off = {}) {
   const on = s.on ?? []
   const group = (k, inner) =>
-    `<g opacity="${off[k] ? 0.18 : on.length && !on.includes(k) ? 0.5 : 1}">${inner}</g>`
+    fade(inner, off[k] ? 0.18 : on.length && !on.includes(k) ? 0.5 : 1)
   const line = (a, b) => {
     if (off[a] || off[b]) return ""
     const hit = s.move?.includes(a) && s.move.includes(b)
-    return `<line x1="${AT[a][0]}" y1="${AT[a][1]}" x2="${AT[b][0]}" y2="${AT[b][1]}" stroke="${hit ? "#ffd75e" : "#ffffff40"}" stroke-width="${hit ? 5 : 3}" stroke-linecap="round"/>`
+    return wire(AT[a], AT[b], hit)
   }
-  const lamp = { ok: "#ffd75e", bad: "#ff7d4a" }[s.test] ?? "#ffffff55"
-  const lampMark = {
-    ok: '<path d="M327.5 252l3 3.5 6-6.5" stroke="#13201b" stroke-width="2.5" fill="none"/>',
-    bad: '<path d="M328.5 248.5l7 7m0-7l-7 7" stroke="#13201b" stroke-width="2.5"/>',
-  }[s.test] ?? ""
+  const lamp = s.test ? mark(332, 254, s.test === "ok", 9) : ""
   const filesLabel = { ok: "เทสต์ผ่าน", bad: "เทสต์ไม่ผ่าน" }[s.test] ?? "ไฟล์งาน"
-  const helpers = [[278, 98], [304, 84], [330, 98]]
-    .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="15" fill="#ffd75e"/><path d="M${x - 14} ${y + 5}a15 15 0 0 0 28 0z" fill="#e6b93a"/>${eyes(x, y - 2, 5, 2)}`)
-    .join("")
-  const pages = ["#cfe0d8", "#e3eee9", "#fff"]
-    .map((c, i) => `<path d="M${280 + i * 7} ${232 - i * 7}h24l10 10v30h-34z" fill="${c}"/>`)
+  const helpers = `<rect x="258" y="74" width="92" height="36" rx="18" class="c4"/>` +
+    [276, 304, 332].map((x) => bean(x, 92, 13, 13, "c1") + eyes(x, 91, 4.5, 1.9)).join("")
+  const pages = [0, 1, 2]
+    .map((i) => `<path d="M${280 + i * 7} ${232 - i * 7}h24l10 10v30h-34z" class="card"/>`)
     .join("")
   const memory = Array.from({ length: 8 }, (_, i) =>
-    `<rect x="${133 + i * 12}" y="238" width="9" height="16" rx="2" fill="${i < s.memory ? (s.memory > 6 ? "#ff7d4a" : "#fff") : "#ffffff2e"}"/>`).join("")
+    `<circle cx="${138 + i * 12}" cy="246" r="4.5" class="${i < s.memory ? (s.memory > 6 ? "bad" : "on") : "empty"}"/>`).join("")
   return `<svg viewBox="0 0 360 310" role="img" aria-label="แผนภาพการส่งงานระหว่างคุณ Sonnet Haiku และ Opus">
 ${line("you", "sonnet")}${line("sonnet", "opus")}${line("sonnet", "haiku")}${line("sonnet", "files")}${line("haiku", "files")}
-${group("you", `<path d="M26 204q0-30 30-30t30 30z" fill="#bfe3d3"/><circle cx="56" cy="160" r="17" fill="#f4d3b8"/><path d="M39 158q2-18 18-18t16 16q-16 2-22-7-3 8-12 9z" fill="#4a2f22"/>${eyes(57, 163, 6, 2)}<text x="56" y="224">คุณ</text>`)}
-${group("sonnet", `<rect x="146" y="142" width="68" height="62" rx="18" fill="#9be0c4"/><path d="M146 184h68v2q0 18-18 18h-32q-18 0-18-18z" fill="#74c5a5"/>${eyes(180, 168, 12, 3.4)}<path d="M172 180q8 6 16 0" stroke="#13201b" stroke-width="2.5" fill="none" stroke-linecap="round"/><text x="180" y="224">Sonnet หัวหน้า</text>`)}
-${group("opus", `<path d="M150 82q0-56 30-56t30 56z" fill="#f7efd9"/><path d="M190 28q20 8 20 54h-14q4-34-6-54z" fill="#dccfaa"/><circle cx="170" cy="56" r="9" fill="none" stroke="#13201b" stroke-width="2"/><circle cx="190" cy="56" r="9" fill="none" stroke="#13201b" stroke-width="2"/>${eyes(180, 56, 10)}<text x="180" y="16">Opus ที่ปรึกษา</text>`)}
-${group("haiku", `${helpers}<text x="304" y="58">Haiku ผู้ช่วย</text>`)}
-${group("files", `${pages}<path d="M300 232h18M300 239h18M300 246h12" stroke="#7fa394" stroke-width="2"/><circle cx="332" cy="252" r="9" fill="${lamp}"/>${lampMark}<text x="304" y="288">${filesLabel}</text>`)}
+${group("you", `${bean(56, 174, 28, 30, "milk")}${eyes(57, 170, 8)}<path d="M50 182q6 5 13 0" class="line"/><text x="56" y="224">คุณ</text>`)}
+${group("sonnet", `<path d="M180 146q-3-13-19-14 1 14 19 14zM180 146q2-17 20-18 0 17-20 18z" class="c4"/>${bean(180, 175, 38, 31, "c2")}${eyes(180, 170, 12, 3.4)}<path d="M172 182q8 6 16 0" class="line"/><text x="180" y="224">Sonnet หัวหน้า</text>`)}
+${group("opus", `${bean(180, 56, 34, 29, "c3")}<circle cx="170" cy="54" r="9" class="line"/><circle cx="190" cy="54" r="9" class="line"/>${eyes(180, 54, 10)}<path d="M174 71q6 4 12 0" class="line"/><text x="180" y="18">Opus ที่ปรึกษา</text>`)}
+${group("haiku", `${helpers}<text x="304" y="60">Haiku ผู้ช่วย</text>`)}
+${group("files", `${pages}<path d="M300 232h18M300 239h18M300 246h12" class="rule"/>${lamp}<text x="304" y="288">${filesLabel}</text>`)}
 ${memory}<text x="180" y="272">ความจำที่ใช้ไป</text>
-${s.move ? '<g class="packet"><rect x="-11" y="-14" width="22" height="28" rx="3" fill="#fff" stroke="#ff7d4a" stroke-width="3"/><path d="M-5-5h10M-5 1h10M-5 7h6" stroke="#ff7d4a" stroke-width="2"/></g>' : ""}</svg>`
+${s.move ? '<g class="packet"><rect x="-11" y="-14" width="22" height="28" rx="4" class="on"/><path d="M-5-5h10M-5 1h10M-5 7h6" class="mark"/></g>' : ""}</svg>`
 }
 
 function showTeam(stage, s, off) {
@@ -91,16 +95,14 @@ function showGate(stage, { line = null, wrong = false }) {
   const x = (v) => 30 + v * 3
   const dots = QUESTIONS.map(([v, bad], i) => {
     const [cx, cy, w] = [x(v), [88, 146, 204, 117, 175][i % 5], bad && wrong]
-    const fill = w ? "#ff7d4a" : line !== null && v >= line ? "#9be0c4" : "#fff"
-    return `<circle cx="${cx}" cy="${cy}" r="13" fill="${fill}"/>` +
-      (w ? `<path d="M${cx - 5} ${cy - 5}l10 10m0-10l-10 10" stroke="#13201b" stroke-width="3" stroke-linecap="round"/>`
-         : `<circle cx="${cx}" cy="${cy}" r="3" fill="#13201b"/>`)
+    return w ? mark(cx, cy, false, 13)
+      : bean(cx, cy, 14, 12, line !== null && v >= line ? "c2" : "milk") + eyes(cx, cy, 4.5, 1.9)
   }).join("")
   stage.innerHTML = `<svg viewBox="0 0 360 310" role="img" aria-label="จุดคำถามเรียงตามความมั่นใจ พร้อมเส้นแบ่ง">
 ${line === null
     ? `<text x="180" y="30">คำถาม ${QUESTIONS.length} ข้อ</text>`
-    : `<rect x="${x(line)}" y="54" width="${360 - x(line)}" height="180" fill="#ffffff1f"/><line x1="${x(line)}" x2="${x(line)}" y1="46" y2="240" stroke="#ffd75e" stroke-width="5" stroke-linecap="round"/><text x="12" y="30" text-anchor="start">ส่งให้โมเดลหลัก</text><text x="348" y="30" text-anchor="end">โค้ดทำต่อเอง</text>`}
-${dots}<line x1="30" x2="330" y1="254" y2="254" stroke="#ffffff70" stroke-width="3" stroke-linecap="round"/><text x="24" y="280" text-anchor="start">ไม่แน่ใจ</text><text x="336" y="280" text-anchor="end">มั่นใจมาก</text></svg>`
+    : `<rect x="${x(line)}" y="54" width="${360 - x(line)}" height="180" class="zone"/><line x1="${x(line)}" x2="${x(line)}" y1="46" y2="240" class="wire hit"/><text x="12" y="30" text-anchor="start">ส่งให้โมเดลหลัก</text><text x="348" y="30" text-anchor="end">โค้ดทำต่อเอง</text>`}
+${dots}<line x1="30" x2="330" y1="254" y2="254" class="wire"/><text x="24" y="280" text-anchor="start">ไม่แน่ใจ</text><text x="336" y="280" text-anchor="end">มั่นใจมาก</text></svg>`
 }
 
 function tryGate(stage, panel) {
@@ -123,27 +125,25 @@ const AUTH_AT = { user: [62, 62], client: [62, 200], entra: [294, 76], server: [
 
 function drawAuth(s) {
   const on = s.on ?? []
-  const group = (k, inner) => `<g opacity="${on.length && !on.includes(k) ? 0.45 : 1}">${inner}</g>`
+  const group = (k, inner) => fade(inner, on.length && !on.includes(k) ? 0.45 : 1)
   const line = (a, b) => {
     const hit = s.move?.includes(a) && s.move.includes(b)
-    return `<line x1="${AUTH_AT[a][0]}" y1="${AUTH_AT[a][1]}" x2="${AUTH_AT[b][0]}" y2="${AUTH_AT[b][1]}" stroke="${hit ? "#ffd75e" : "#ffffff40"}" stroke-width="${hit ? 5 : 3}" stroke-linecap="round"/>`
+    return wire(AUTH_AT[a], AUTH_AT[b], hit)
   }
-  const tag = (x, y, text, fill) => {
+  const tag = (x, y, text, cls, textCls) => {
     const w = text.length * 7.6 + 16
-    return `<rect x="${x - w / 2}" y="${y - 12}" width="${w}" height="24" rx="12" fill="${fill}"/><text class="dark" x="${x}" y="${y + 5}">${text}</text>`
+    return `<rect x="${x - w / 2}" y="${y - 12}" width="${w}" height="24" rx="12" class="${cls}"/><text class="${textCls}" x="${x}" y="${y + 5}">${text}</text>`
   }
-  const mark = (x, y, ok) =>
-    `<circle cx="${x}" cy="${y}" r="12" fill="${ok ? "#ffd75e" : "#ff7d4a"}"/><path d="${ok ? `M${x - 6} ${y}l4 5 8-9` : `M${x - 5} ${y - 5}l10 10m0-10l-10 10`}" stroke="#13201b" stroke-width="3" fill="none" stroke-linecap="round"/>`
   return `<svg viewBox="0 0 360 310" role="img" aria-label="แผนภาพการล็อกอินระหว่างผู้ใช้ MCP client Entra ID และ MCP server">
-${line("client", "server")}${line("client", "entra")}${line("user", "entra")}<path d="M62 116v50" stroke="#ffffff40" stroke-width="3" stroke-linecap="round"/>${s.thief ? line("thief", "entra") : ""}
-${group("user", `<path d="M34 90q0-28 28-28t28 28z" fill="#bfe3d3"/><circle cx="62" cy="48" r="16" fill="#f4d3b8"/><path d="M46 46q2-17 17-17t15 15q-15 2-21-7-3 8-11 9z" fill="#4a2f22"/>${eyes(63, 51, 6, 2)}<text x="62" y="108">ผู้ใช้</text>`)}
-${group("client", `<rect x="28" y="172" width="68" height="46" rx="7" fill="#9be0c4"/><rect x="34" y="178" width="56" height="34" rx="3" fill="#13352a"/><path d="M41 188l7 6-7 6M53 201h12" stroke="#9be0c4" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 218h84l-6 9H26z" fill="#74c5a5"/><text x="62" y="246">MCP client</text>`)}
-${group("entra", `<path d="M294 36l32 11v26q0 27-32 39-32-12-32-39V47z" fill="#7db8ff"/><path d="M294 36l32 11v26q0 27-32 39z" fill="#5a98e6"/><circle cx="294" cy="68" r="9" fill="#fff"/><path d="M290 72h8l3 18h-14z" fill="#fff"/><text x="294" y="22">Entra ID</text>`)}
-${group("server", `${[182, 206, 230].map((y) => `<rect x="260" y="${y}" width="68" height="20" rx="5" fill="#f7efd9"/><path d="M310 ${y}h13q5 0 5 5v10q0 5-5 5h-13z" fill="#dccfaa"/><circle cx="271" cy="${y + 10}" r="3.5" fill="#0b6b4f"/><path d="M280 ${y + 10}h22" stroke="#b9ab84" stroke-width="3" stroke-linecap="round"/>`).join("")}<text x="294" y="270">MCP server</text>`)}
-${s.thief ? `<path d="M154 66q0-24 24-24t24 24z" fill="#3b4642"/><circle cx="178" cy="30" r="15" fill="#f4d3b8"/><rect x="162" y="22" width="32" height="12" rx="6" fill="#13201b"/><circle cx="172" cy="28" r="2.5" fill="#fff"/><circle cx="184" cy="28" r="2.5" fill="#fff"/><text x="178" y="84">คนร้าย</text>` : ""}
-${s.verifier ? tag(62, 268, "verifier", "#ffd75e") : ""}${s.challenge ? tag(294, 126, "challenge", "#ffd75e") : ""}
+${line("client", "server")}${line("client", "entra")}${line("user", "entra")}<path d="M62 116v50" class="wire"/>${s.thief ? line("thief", "entra") : ""}
+${group("user", `${bean(62, 60, 28, 30, "milk")}${eyes(63, 56, 8)}<path d="M56 68q6 5 13 0" class="line"/><text x="62" y="110">ผู้ใช้</text>`)}
+${group("client", `<rect x="28" y="172" width="68" height="46" rx="8" class="c5"/><rect x="33" y="177" width="58" height="36" rx="4" class="screen"/><path d="M41 188l7 6-7 6M53 201h12" class="prompt"/><path d="M20 218h84l-6 9H26z" class="c5"/><text x="62" y="246">MCP client</text>`)}
+${group("entra", `<path d="M294 36l32 11v26q0 27-32 39-32-12-32-39V47z" class="c2"/><path d="M294 36l32 11v26q0 27-32 39z" class="c4"/><circle cx="294" cy="68" r="9" class="milk"/><path d="M290 74h8l3 17h-14z" class="milk"/><text x="294" y="22">Entra ID</text>`)}
+${group("server", `${[182, 206, 230].map((y) => `<rect x="260" y="${y}" width="68" height="20" rx="6" class="card"/><circle cx="271" cy="${y + 10}" r="3.5" class="on"/><path d="M281 ${y + 10}h36" class="rule"/>`).join("")}<text x="294" y="270">MCP server</text>`)}
+${s.thief ? `${bean(178, 40, 25, 27, "kuro")}<rect x="158" y="28" width="40" height="14" rx="7" class="milk"/>${eyes(178, 35, 8)}<text x="178" y="86">คนร้าย</text>` : ""}
+${s.verifier ? tag(62, 268, "verifier", "c1", "ink") : ""}${s.challenge ? tag(294, 126, "challenge", "c1", "ink") : ""}
 ${s.entra === undefined ? "" : mark(330, 44, s.entra)}${s.server === undefined ? "" : mark(334, 180, s.server)}
-${s.move ? `<g class="packet">${tag(0, 0, s.label, "#fff")}</g>` : ""}</svg>`
+${s.move ? `<g class="packet">${tag(0, 0, s.label, "on", "on-text")}</g>` : ""}</svg>`
 }
 
 function showAuth(stage, s) {
@@ -327,6 +327,7 @@ async function mountHome(article) {
     li.classList.add("path-item")
     li.classList.toggle("done", !!seen[slug])
     const kind = document.createElement("small")
+    kind.className = isLesson ? "badge primary" : "badge"
     kind.textContent = isLesson ? "กดลองได้" : "โน้ต"
     li.append(kind)
     return { a, slug, isLesson }
