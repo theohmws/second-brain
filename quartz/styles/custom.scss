@@ -40,6 +40,10 @@ h3 {
     fill: #fff;
   }
 
+  text.dark {
+    fill: #13201b;
+  }
+
   text:not([text-anchor]) {
     text-anchor: middle;
   }

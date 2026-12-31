@@ -7,6 +7,13 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches
 const eyes = (x, y, g = 8, r = 2.6) =>
   `<circle cx="${x - g}" cy="${y}" r="${r}" fill="#13201b"/><circle cx="${x + g}" cy="${y}" r="${r}" fill="#13201b"/>`
 
+function movePacket(stage, a, b) {
+  const packet = stage.querySelector(".packet")
+  const at = (f) => `translate(${a[0] + (b[0] - a[0]) * f}px, ${a[1] + (b[1] - a[1]) * f}px)`
+  packet.style.transform = at(0.5)
+  if (!still) packet.animate([{ transform: at(0.15) }, { transform: at(0.5) }], { duration: 900, easing: "ease-out" })
+}
+
 // ---------- ฉาก: ทีมโมเดล ----------
 const AT = { you: [56, 176], sonnet: [180, 176], opus: [180, 58], haiku: [304, 92], files: [304, 240] }
 
@@ -46,12 +53,7 @@ ${s.move ? '<g class="packet"><rect x="-11" y="-14" width="22" height="28" rx="3
 
 function showTeam(stage, s, off) {
   stage.innerHTML = drawTeam(s, off)
-  const packet = stage.querySelector(".packet")
-  if (!packet) return
-  const [a, b] = s.move.map((k) => AT[k])
-  const at = (f) => `translate(${a[0] + (b[0] - a[0]) * f}px, ${a[1] + (b[1] - a[1]) * f}px)`
-  packet.style.transform = at(0.5)
-  if (!still) packet.animate([{ transform: at(0.15) }, { transform: at(0.5) }], { duration: 900, easing: "ease-out" })
+  if (s.move) movePacket(stage, AT[s.move[0]], AT[s.move[1]])
 }
 
 function tryTeam(stage, panel) {
@@ -116,6 +118,64 @@ function tryGate(stage, panel) {
   update()
 }
 
+// ---------- ฉาก: MCP client ล็อกอินผ่าน Entra ID ด้วย PKCE ----------
+const AUTH_AT = { user: [62, 62], client: [62, 200], entra: [294, 76], server: [294, 214], thief: [178, 40] }
+
+function drawAuth(s) {
+  const on = s.on ?? []
+  const group = (k, inner) => `<g opacity="${on.length && !on.includes(k) ? 0.45 : 1}">${inner}</g>`
+  const line = (a, b) => {
+    const hit = s.move?.includes(a) && s.move.includes(b)
+    return `<line x1="${AUTH_AT[a][0]}" y1="${AUTH_AT[a][1]}" x2="${AUTH_AT[b][0]}" y2="${AUTH_AT[b][1]}" stroke="${hit ? "#ffd75e" : "#ffffff40"}" stroke-width="${hit ? 5 : 3}" stroke-linecap="round"/>`
+  }
+  const tag = (x, y, text, fill) => {
+    const w = text.length * 7.6 + 16
+    return `<rect x="${x - w / 2}" y="${y - 12}" width="${w}" height="24" rx="12" fill="${fill}"/><text class="dark" x="${x}" y="${y + 5}">${text}</text>`
+  }
+  const mark = (x, y, ok) =>
+    `<circle cx="${x}" cy="${y}" r="12" fill="${ok ? "#ffd75e" : "#ff7d4a"}"/><path d="${ok ? `M${x - 6} ${y}l4 5 8-9` : `M${x - 5} ${y - 5}l10 10m0-10l-10 10`}" stroke="#13201b" stroke-width="3" fill="none" stroke-linecap="round"/>`
+  return `<svg viewBox="0 0 360 310" role="img" aria-label="แผนภาพการล็อกอินระหว่างผู้ใช้ MCP client Entra ID และ MCP server">
+${line("client", "server")}${line("client", "entra")}${line("user", "entra")}<path d="M62 116v50" stroke="#ffffff40" stroke-width="3" stroke-linecap="round"/>${s.thief ? line("thief", "entra") : ""}
+${group("user", `<path d="M34 90q0-28 28-28t28 28z" fill="#bfe3d3"/><circle cx="62" cy="48" r="16" fill="#f4d3b8"/><path d="M46 46q2-17 17-17t15 15q-15 2-21-7-3 8-11 9z" fill="#4a2f22"/>${eyes(63, 51, 6, 2)}<text x="62" y="108">ผู้ใช้</text>`)}
+${group("client", `<rect x="28" y="172" width="68" height="46" rx="7" fill="#9be0c4"/><rect x="34" y="178" width="56" height="34" rx="3" fill="#13352a"/><path d="M41 188l7 6-7 6M53 201h12" stroke="#9be0c4" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 218h84l-6 9H26z" fill="#74c5a5"/><text x="62" y="246">MCP client</text>`)}
+${group("entra", `<path d="M294 36l32 11v26q0 27-32 39-32-12-32-39V47z" fill="#7db8ff"/><path d="M294 36l32 11v26q0 27-32 39z" fill="#5a98e6"/><circle cx="294" cy="68" r="9" fill="#fff"/><path d="M290 72h8l3 18h-14z" fill="#fff"/><text x="294" y="22">Entra ID</text>`)}
+${group("server", `${[182, 206, 230].map((y) => `<rect x="260" y="${y}" width="68" height="20" rx="5" fill="#f7efd9"/><path d="M310 ${y}h13q5 0 5 5v10q0 5-5 5h-13z" fill="#dccfaa"/><circle cx="271" cy="${y + 10}" r="3.5" fill="#0b6b4f"/><path d="M280 ${y + 10}h22" stroke="#b9ab84" stroke-width="3" stroke-linecap="round"/>`).join("")}<text x="294" y="270">MCP server</text>`)}
+${s.thief ? `<path d="M154 66q0-24 24-24t24 24z" fill="#3b4642"/><circle cx="178" cy="30" r="15" fill="#f4d3b8"/><rect x="162" y="22" width="32" height="12" rx="6" fill="#13201b"/><circle cx="172" cy="28" r="2.5" fill="#fff"/><circle cx="184" cy="28" r="2.5" fill="#fff"/><text x="178" y="84">คนร้าย</text>` : ""}
+${s.verifier ? tag(62, 268, "verifier", "#ffd75e") : ""}${s.challenge ? tag(294, 126, "challenge", "#ffd75e") : ""}
+${s.entra === undefined ? "" : mark(330, 44, s.entra)}${s.server === undefined ? "" : mark(334, 180, s.server)}
+${s.move ? `<g class="packet">${tag(0, 0, s.label, "#fff")}</g>` : ""}</svg>`
+}
+
+function showAuth(stage, s) {
+  stage.innerHTML = drawAuth(s)
+  if (s.move) movePacket(stage, AUTH_AT[s.move[0]], AUTH_AT[s.move[1]])
+}
+
+function tryAuth(stage, panel) {
+  const on = { pkce: true, thief: false, aud: true, scope: true }
+  const labels = { pkce: "ใช้ PKCE", thief: "มีคนร้ายดัก code ได้", aud: "token ออกให้ server นี้", scope: "token มีสิทธิ์ mcp.access" }
+  panel.innerHTML =
+    Object.entries(labels).map(([k, t]) => `<button type="button" class="switch" role="switch" data-k="${k}" aria-checked="${on[k]}">${t}<i></i></button>`).join("") +
+    '<div class="result" role="status"></div>'
+  const update = () => {
+    const keys = { verifier: on.pkce, challenge: on.pkce }
+    const [state, title, text] =
+      on.thief && !on.pkce ? [{ move: ["entra", "thief"], label: "token", thief: true }, "คนร้ายได้ token ไป", "Entra ID เห็นแค่ code ที่ถูกต้อง จึงแยกไม่ออกว่าใครเป็นคนมาแลก"]
+      : on.thief ? [{ ...keys, move: ["thief", "entra"], label: "code", thief: true, entra: false }, "แลกไม่ได้", "คนร้ายมี code แต่ไม่มี verifier ซึ่งไม่เคยออกจาก client ก่อนถึงขั้นแลก Entra ID จึงปฏิเสธ"]
+      : !on.aud ? [{ ...keys, move: ["server", "client"], label: "401", server: false }, "server ตอบ 401", "token นี้ออกให้ API อื่น ค่า aud ไม่ตรง ต้องปฏิเสธแม้ลายเซ็นจะถูกต้อง"]
+      : !on.scope ? [{ ...keys, move: ["server", "client"], label: "403", server: false }, "server ตอบ 403", "token ถูกต้องแต่สิทธิ์ไม่พอ server บอก scope ที่ขาด เพื่อให้ client ขอเพิ่มได้"]
+      : [{ ...keys, move: ["client", "server"], label: "token", server: true }, "เรียก tool ได้", on.pkce ? "ทุกด่านผ่าน" : "ครั้งนี้ผ่าน แต่ไม่มีอะไรกันการขโมย code ลองเปิดคนร้ายดู ส่วน client ที่ทำตามสเปก MCP ต้องใช้ PKCE เสมอ"]
+    showAuth(stage, state)
+    panel.querySelector(".result").innerHTML = `<b>${title}</b>${text}`
+  }
+  panel.querySelectorAll(".switch").forEach((b) => (b.onclick = () => {
+    on[b.dataset.k] = !on[b.dataset.k]
+    b.setAttribute("aria-checked", on[b.dataset.k])
+    update()
+  }))
+  update()
+}
+
 // ---------- รายชื่อฉาก: steps เรียงตามหัวข้อ ## ในโน้ต, try คือหัวข้อสุดท้าย ----------
 const SCENES = {
   "model-team": {
@@ -128,6 +188,20 @@ const SCENES = {
       { on: ["sonnet", "files"], move: ["sonnet", "files"], memory: 3, test: "bad" },
       { on: ["sonnet", "opus"], move: ["opus", "sonnet"], memory: 4, test: "bad" },
       { on: ["sonnet", "files", "you"], move: ["sonnet", "you"], memory: 4, test: "ok" },
+    ],
+  },
+  "entra-mcp-pkce": {
+    show: showAuth,
+    try: tryAuth,
+    steps: [
+      { on: ["client", "server"], move: ["server", "client"], label: "401", server: false },
+      { on: ["client", "server"], move: ["server", "client"], label: "metadata" },
+      { on: ["client", "entra"], move: ["entra", "client"], label: "endpoints" },
+      { on: ["client"], verifier: true },
+      { on: ["user", "entra", "client"], move: ["user", "entra"], label: "challenge", verifier: true },
+      { on: ["entra", "client"], move: ["entra", "client"], label: "code", verifier: true, challenge: true },
+      { on: ["entra", "client"], move: ["client", "entra"], label: "code + verifier", challenge: true, entra: true },
+      { on: ["client", "server"], move: ["client", "server"], label: "token", server: true },
     ],
   },
   "confidence-line": {
