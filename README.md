@@ -2,10 +2,7 @@
 
 โน้ตอยู่ใน `content/` เป็นไฟล์ Markdown ทุกครั้งที่ push ขึ้น `main` GitHub Actions จะสร้างเว็บด้วย [Quartz](https://quartz.jzhao.xyz) แล้วเผยแพร่บน GitHub Pages
 
-## ตั้งค่าครั้งแรก
-
-1. ใน repo ไปที่ Settings > Pages แล้วตั้ง Source เป็น GitHub Actions
-2. push ขึ้น `main`
+เว็บ: https://theohmws.github.io/second-brain/
 
 ## การค้นหาภาษาไทย
 
