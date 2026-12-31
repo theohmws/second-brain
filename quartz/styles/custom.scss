@@ -11,3 +11,268 @@ h2,
 h3 {
   line-height: 1.4;
 }
+
+// ---------- บทเรียนแบบภาพเคลื่อนไหวและหน้าแรก ----------
+:root {
+  --stage: #0b5f47;
+  --hot: #ff7d4a;
+}
+
+:root[saved-theme="dark"] {
+  --stage: #0a3d2e;
+}
+
+.stage {
+  background: var(--stage);
+  border-radius: 14px;
+  padding: 8px;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: min(44vh, 400px);
+  }
+
+  text {
+    font-family: var(--headerFont);
+    font-weight: 700;
+    font-size: 14px;
+    fill: #fff;
+  }
+
+  text:not([text-anchor]) {
+    text-anchor: middle;
+  }
+}
+
+.lesson-box {
+  .stage {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+
+  .words h2 {
+    margin: 1.2rem 0 0.2rem;
+  }
+
+  button {
+    font: 700 1rem var(--headerFont);
+    color: var(--dark);
+    background: none;
+    border: 0;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  .nav {
+    display: flex;
+    gap: 8px;
+    margin: 0.8rem 0;
+
+    button {
+      border: 1px solid var(--lightgray);
+      border-radius: 24px;
+      padding: 4px 18px;
+
+      &:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+
+      &[data-a="next"] {
+        flex: 1;
+        background: var(--hot);
+        border-color: var(--hot);
+        color: #241005;
+      }
+    }
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--lightgray);
+
+    li {
+      margin: 0;
+    }
+
+    button {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 6px 10px;
+      font: 400 1rem var(--bodyFont);
+      text-align: left;
+      color: var(--darkgray);
+      border-radius: 10px;
+
+      &::before {
+        content: "";
+        flex: none;
+        width: 10px;
+        height: 10px;
+        border: 2px solid currentColor;
+        border-radius: 50%;
+      }
+
+      &.seen::before {
+        background: currentColor;
+      }
+
+      &[aria-current] {
+        background: var(--highlight);
+        font-weight: 600;
+        color: var(--dark);
+      }
+    }
+  }
+
+  .switch {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 6px 0;
+    font-weight: 500;
+    text-align: left;
+
+    i {
+      flex: none;
+      position: relative;
+      width: 52px;
+      height: 30px;
+      border-radius: 15px;
+      background: var(--gray);
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #fff;
+        transition: transform 0.2s;
+      }
+    }
+
+    &[aria-checked="true"] i {
+      background: var(--secondary);
+
+      &::after {
+        transform: translateX(22px);
+      }
+    }
+  }
+
+  .result {
+    background: var(--highlight);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin: 10px 0;
+    line-height: 1.75;
+
+    b {
+      display: block;
+    }
+  }
+
+  input[type="range"] {
+    width: 100%;
+    height: 44px;
+    accent-color: var(--hot);
+  }
+
+  button:focus-visible,
+  input:focus-visible {
+    outline: 3px solid var(--hot);
+    outline-offset: 2px;
+  }
+}
+
+.hero {
+  margin-bottom: 1.5rem;
+
+  .stage {
+    border-radius: 14px 14px 0 0;
+    padding-bottom: 0;
+  }
+
+  .hero-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: -1px;
+    padding: 6px 18px 18px;
+    background: var(--stage);
+    border-radius: 0 0 14px 14px;
+
+    b {
+      font: 700 1.4rem/1.4 var(--headerFont);
+      color: #fff;
+    }
+
+    a.internal {
+      padding: 10px 26px;
+      border-radius: 24px;
+      background: var(--hot);
+      color: #241005;
+      font-family: var(--headerFont);
+      font-weight: 700;
+    }
+  }
+}
+
+article.home {
+  ol {
+    list-style: none;
+    padding: 0;
+  }
+
+  .path-item {
+    position: relative;
+    margin: 0;
+    padding: 10px 90px 10px 40px;
+    border-bottom: 1px solid var(--lightgray);
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 15px;
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--secondary);
+      border-radius: 50%;
+    }
+
+    &.done::before {
+      background: radial-gradient(circle, var(--secondary) 58%, transparent 62%);
+    }
+
+    > small {
+      position: absolute;
+      right: 0;
+      top: 14px;
+      color: var(--secondary);
+      font-size: 0.85rem;
+    }
+  }
+
+  .progress button {
+    background: none;
+    border: 0;
+    padding: 10px 6px;
+    font: inherit;
+    color: var(--secondary);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}
