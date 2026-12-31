@@ -1,5 +1,5 @@
 ---
-title: Sending app email
+title: ส่งอีเมลจากแอป (Sending app email)
 aliases: [notes/ส่งอีเมลจากแอป]
 tags: [ทำแอป, อีเมล, supabase]
 ---

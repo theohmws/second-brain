@@ -1,5 +1,5 @@
 ---
-title: App checklist
+title: เช็กลิสต์ทำแอป (App checklist)
 aliases: [notes/เช็กลิสต์ทำแอป]
 tags: [ทำแอป, เช็กลิสต์]
 ---

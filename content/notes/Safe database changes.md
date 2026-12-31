@@ -1,5 +1,5 @@
 ---
-title: Safe database changes
+title: แก้ฐานข้อมูลจริงให้ปลอดภัย (Safe database changes)
 aliases: [notes/แก้ฐานข้อมูลจริงให้ปลอดภัย]
 tags: [ทำแอป, ฐานข้อมูล]
 ---

@@ -1,5 +1,5 @@
 ---
-title: MCP login with Entra ID
+title: MCP ล็อกอินผ่าน Entra ID (MCP login with Entra ID)
 aliases: [notes/MCP ล็อกอินผ่าน Entra ID]
 tags: [บทเรียน, mcp, entra-id, oauth]
 cssclasses: [lesson, scene-entra-mcp-pkce]

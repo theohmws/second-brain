@@ -1,5 +1,5 @@
 ---
-title: Model team in Claude Code
+title: ทีมโมเดลใน Claude Code (Model team in Claude Code)
 aliases: [projects/ทีมโมเดลใน Claude Code]
 tags: [โปรเจกต์, claude-code]
 ---

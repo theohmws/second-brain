@@ -1,5 +1,5 @@
 ---
-title: MCP and Entra ID docs
+title: เอกสาร MCP และ Entra ID (MCP and Entra ID docs)
 aliases: [sources/เอกสาร MCP และ Entra ID]
 tags: [แหล่งข้อมูล, mcp, entra-id]
 ---

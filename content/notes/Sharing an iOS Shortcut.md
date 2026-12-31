@@ -1,5 +1,5 @@
 ---
-title: Sharing an iOS Shortcut
+title: แจก iOS Shortcut ให้คนอื่นใช้ (Sharing an iOS Shortcut)
 aliases: [notes/แจก iOS Shortcut ให้คนอื่นใช้]
 tags: [ทำแอป, ios, shortcut]
 ---

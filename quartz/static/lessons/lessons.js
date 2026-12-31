@@ -176,6 +176,92 @@ function tryAuth(stage, panel) {
   update()
 }
 
+// ---------- ฉาก: นับลูกค้าด้วย ontology และ knowledge graph ----------
+// คนและตัวเลขสมมติ: buy = เคยซื้อ, pay = จ่ายอยู่, acc = จำนวนบัญชี
+const PEOPLE = [
+  { name: "มะลิ", cls: "c1", buy: 1, pay: 1, acc: 2 },
+  { name: "ก้อง", cls: "c2", buy: 1, pay: 1, acc: 1 },
+  { name: "ฝน", cls: "c5", buy: 1, acc: 1 },
+  { name: "ต้น", cls: "c3", buy: 1 },
+  { name: "นุ่น", cls: "milk", acc: 1 },
+  { name: "บอส", cls: "c4", acc: 1 },
+]
+const SYSTEMS = { buy: "ฝ่ายขาย", pay: "ฝ่ายบัญชี", acc: "ระบบสมาชิก" }
+const rowsOf = (k) => PEOPLE.flatMap((p) => Array(p[k] ?? 0).fill(p))
+const person = (p, x, y) =>
+  `${bean(x, y, 16, 15, p.cls)}<rect x="${x - 12}" y="${y - 7}" width="24" height="12" rx="6" class="milk"/>${eyes(x, y - 1, 5, 2)}<text x="${x}" y="${y + 33}">${p.name}</text>`
+
+// ข้อมูลแยกสามระบบ แต่ละช่องคือหนึ่งแถว
+function drawSystems({ counts, pick, title }) {
+  const cards = Object.entries(SYSTEMS).map(([k, label], i) => {
+    const x = 8 + i * 118
+    const rows = rowsOf(k)
+    return fade(`<rect x="${x}" y="46" width="108" height="186" rx="14" class="card"/>` +
+      rows.map((p, n) => person(p, x + 30 + (n % 2) * 48, 72 + Math.floor(n / 2) * 58)).join("") +
+      `<text x="${x + 54}" y="256">${label}</text>${counts ? `<text x="${x + 54}" y="280">${rows.length} แถว</text>` : ""}`,
+      pick && pick !== k ? 0.35 : 1)
+  }).join("")
+  return `<text x="180" y="28">${title}</text>${cards}`
+}
+
+// ความหมาย (ยังไม่มีชื่อคน) และข้อมูลจริงใช้ผังเดียวกัน ให้เห็นว่ากราฟเติมลงในนิยาม
+const CONCEPTS = { pay: ["การจ่าย", 76, 48], buy: ["การซื้อ", 236, 48], acc: ["บัญชี", 180, 246] }
+const concept = (k, hit) => {
+  const [label, x, y] = CONCEPTS[k]
+  return `<rect x="${x - 40}" y="${y - 16}" width="80" height="32" rx="16" class="${hit ? "on" : "card"}"/><text class="${hit ? "on-text" : ""}" x="${x}" y="${y + 5}">${label}</text>`
+}
+const link = (k, x, hit) => {
+  const [, cx, cy] = CONCEPTS[k]
+  return k === "acc" ? wire([x, 186], [cx, cy - 16], hit) : wire([x, 122], [cx, cy + 16], hit)
+}
+
+function drawMeaning() {
+  return `${wire([166, 124], [76, 64])}${wire([194, 124], [236, 64], true)}${wire([180, 165], [180, 230])}
+<text x="92" y="106" text-anchor="end">จ่ายอยู่</text><text x="232" y="106" text-anchor="start">เคยซื้อ</text><text x="192" y="216" text-anchor="start">มี</text>
+${Object.keys(CONCEPTS).map((k) => concept(k, k === "buy")).join("")}
+<circle cx="180" cy="142" r="23" class="card"/><text x="180" y="147">คน</text>
+<text x="180" y="294">ลูกค้า = คนที่เคยซื้อ</text>`
+}
+
+function drawGraph({ pick, title }) {
+  const x = (i) => 34 + i * 58.4
+  const lines = PEOPLE.flatMap((p, i) => Object.keys(CONCEPTS).filter((k) => p[k]).map((k) => [k === pick, link(k, x(i), k === pick)]))
+  return `${lines.sort((a, b) => a[0] - b[0]).map((l) => l[1]).join("")}
+${Object.keys(CONCEPTS).map((k) => concept(k, k === pick)).join("")}
+${PEOPLE.map((p, i) => fade(person(p, x(i), 142), pick && !p[pick] ? 0.35 : 1)).join("")}
+<text x="180" y="294">${title}</text>`
+}
+
+function showCount(stage, { view, ...s }) {
+  stage.innerHTML = `<svg viewBox="0 0 360 310" role="img" aria-label="แผนภาพการนับลูกค้าจากสามระบบ">${{ systems: drawSystems, meaning: drawMeaning, graph: drawGraph }[view](s)}</svg>`
+}
+
+function tryCount(stage, panel) {
+  const defs = { "": "ยังไม่นิยาม", buy: "เคยซื้อ", pay: "จ่ายอยู่", acc: "มีบัญชี" }
+  let pick = ""
+  let merge = true
+  panel.innerHTML = `<div class="choices" role="group" aria-label="ลูกค้าคือคนที่"><span>ลูกค้าคือคนที่</span>${Object.entries(defs).map(([k, t]) => `<button type="button" data-d="${k}">${t}</button>`).join("")}</div>
+<button type="button" class="switch" role="switch" aria-checked="true">รวมคนซ้ำเป็นคนเดียว<i></i></button><div class="result" role="status"></div>`
+  const update = () => {
+    const rows = pick ? rowsOf(pick).length : Object.keys(SYSTEMS).reduce((n, k) => n + rowsOf(k).length, 0)
+    const n = merge ? PEOPLE.filter((p) => !pick || p[pick]).length : rows
+    const title = merge ? (pick ? `ลูกค้า ${n} คน` : `ทุกคนในระบบ ${n} คน`) : `นับได้ ${n} แถว`
+    showCount(stage, merge ? { view: "graph", pick, title } : { view: "systems", pick, counts: true, title })
+    const text =
+      !pick && merge ? "รู้แล้วว่าใครเป็นใคร แต่ยังไม่รู้ว่าใครนับเป็นลูกค้า จึงได้ทุกคนที่มีอยู่ในระบบ"
+      : !pick ? "นับทุกแถวจากทุกระบบ คนเดียวกันจึงถูกนับหลายครั้ง"
+      : pick === "acc" && merge ? "มะลิมีสองบัญชี แต่นับเป็นคนเดียว"
+      : pick === "acc" ? "มะลิมีสองบัญชี จึงถูกนับสองครั้ง นิยามชัดแล้วแต่ข้อมูลยังไม่เชื่อมกัน"
+      : "ฝั่งนี้ไม่มีคนซ้ำ จะรวมหรือไม่รวมก็ได้เลขเดิม สิ่งที่เปลี่ยนคำตอบคือนิยาม"
+    panel.querySelector(".result").innerHTML = `<b>${title}</b>${text}`
+    panel.querySelectorAll("[data-d]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.d === pick))
+    panel.querySelector(".switch").setAttribute("aria-checked", merge)
+  }
+  panel.querySelectorAll("[data-d]").forEach((b) => (b.onclick = () => { pick = b.dataset.d; update() }))
+  panel.querySelector(".switch").onclick = () => { merge = !merge; update() }
+  update()
+}
+
 // ---------- รายชื่อฉาก: steps เรียงตามหัวข้อ ## ในโน้ต, try คือหัวข้อสุดท้าย ----------
 const SCENES = {
   "model-team": {
@@ -202,6 +288,17 @@ const SCENES = {
       { on: ["entra", "client"], move: ["entra", "client"], label: "code", verifier: true, challenge: true },
       { on: ["entra", "client"], move: ["client", "entra"], label: "code + verifier", challenge: true, entra: true },
       { on: ["client", "server"], move: ["client", "server"], label: "token", server: true },
+    ],
+  },
+  "count-customers": {
+    show: showCount,
+    try: tryCount,
+    steps: [
+      { view: "systems", title: "มีลูกค้ากี่คน?" },
+      { view: "systems", counts: true, title: "4 หรือ 2 หรือ 6 หรือ 12?" },
+      { view: "meaning" },
+      { view: "graph", title: "6 คนจาก 12 แถว" },
+      { view: "graph", pick: "buy", title: "ลูกค้า 4 คน" },
     ],
   },
   "confidence-line": {

@@ -1,5 +1,5 @@
 ---
-title: Maintainable frontend code
+title: โค้ดหน้าเว็บที่ดูแลง่าย (Maintainable frontend code)
 aliases: [notes/โค้ดหน้าเว็บที่ดูแลง่าย]
 tags: [ทำแอป, frontend]
 ---

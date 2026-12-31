@@ -1,5 +1,5 @@
 ---
-title: Connect an app to Claude with MCP
+title: เชื่อมแอปกับ Claude ด้วย MCP (Connect an app to Claude with MCP)
 aliases: [notes/เชื่อมแอปกับ Claude ด้วย MCP]
 tags: [ทำแอป, mcp]
 ---

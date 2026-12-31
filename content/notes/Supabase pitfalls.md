@@ -1,5 +1,5 @@
 ---
-title: Supabase pitfalls
+title: ใช้ Supabase ให้ไม่พลาด (Supabase pitfalls)
 aliases: [notes/ใช้ Supabase ให้ไม่พลาด]
 tags: [ทำแอป, supabase, ฐานข้อมูล]
 ---

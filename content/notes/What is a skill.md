@@ -1,5 +1,5 @@
 ---
-title: What is a skill
+title: Skill คืออะไร (What is a skill)
 aliases: [notes/Skill คืออะไร]
 tags: [แนวคิด, skill]
 ---

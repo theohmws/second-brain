@@ -49,4 +49,4 @@ plugins:
         Discord Community: null
   - source: "@quartz-community/breadcrumbs"
     options:
-      rootName: Home
+      rootName: หน้าแรก

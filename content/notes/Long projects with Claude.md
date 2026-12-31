@@ -1,5 +1,5 @@
 ---
-title: Long projects with Claude
+title: ทำโปรเจกต์ยาวกับ Claude (Long projects with Claude)
 aliases: [notes/ทำโปรเจกต์ยาวกับ Claude]
 tags: [ทำแอป, วิธีทำงาน]
 ---

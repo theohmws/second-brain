@@ -1,5 +1,5 @@
 ---
-title: Claude Code docs
+title: เอกสาร Claude Code (Claude Code docs)
 aliases: [sources/เอกสาร Claude Code]
 tags: [แหล่งข้อมูล, claude-code]
 ---

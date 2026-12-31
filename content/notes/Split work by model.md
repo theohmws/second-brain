@@ -1,5 +1,5 @@
 ---
-title: Split work by model
+title: แบ่งงานตามโมเดล (Split work by model)
 aliases: [notes/แบ่งงานตามโมเดล]
 tags: [บทเรียน, claude-code]
 cssclasses: [lesson, scene-model-team]

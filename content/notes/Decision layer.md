@@ -1,5 +1,5 @@
 ---
-title: Decision layer
+title: ชั้นตัดสินใจ (Decision layer)
 aliases: [notes/ชั้นตัดสินใจ]
 tags: [บทเรียน, โมเดลในเครื่อง]
 cssclasses: [lesson, scene-confidence-line]

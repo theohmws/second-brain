@@ -1,5 +1,5 @@
 ---
-title: Mobile UX pitfalls
+title: UX มือถือที่มักพลาด (Mobile UX pitfalls)
 aliases: [notes/UX มือถือที่มักพลาด]
 tags: [ux-ui, มือถือ, ทำแอป]
 ---

@@ -1,5 +1,5 @@
 ---
-title: Finding the root cause
+title: หาสาเหตุให้ถึงต้นตอ (Finding the root cause)
 aliases: [notes/หาสาเหตุให้ถึงต้นตอ]
 tags: [ทำแอป, แก้บั๊ก]
 ---

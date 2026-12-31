@@ -1,5 +1,5 @@
 ---
-title: Tests you can trust
+title: ทดสอบให้เชื่อผลได้ (Tests you can trust)
 aliases: [notes/ทดสอบให้เชื่อผลได้]
 tags: [ทำแอป, การทดสอบ]
 ---

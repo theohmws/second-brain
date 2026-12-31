@@ -1,5 +1,5 @@
 ---
-title: Hook
+title: คำสั่งอัตโนมัติ (Hook)
 tags: [แนวคิด, claude-code]
 ---
 

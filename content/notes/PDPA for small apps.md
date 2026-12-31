@@ -1,5 +1,5 @@
 ---
-title: PDPA for small apps
+title: PDPA สำหรับแอปเล็ก (PDPA for small apps)
 aliases: [notes/PDPA สำหรับแอปเล็ก]
 tags: [ทำแอป, pdpa, ความเป็นส่วนตัว]
 ---

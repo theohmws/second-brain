@@ -17,8 +17,8 @@ const footer = `<div class="foot-main">
 <p>บันทึกสิ่งที่เรียนรู้ เปิดให้อ่านและค้นได้ ราคาและข้อจำกัดในโน้ตอาจเปลี่ยนไปหลังวันที่ระบุ</p>
 <a class="foot-random" href="${BASE}notes/">สุ่มอ่านโน้ต</a></div>
 <nav aria-label="ลิงก์ท้ายหน้า">
-<ul><li class="foot-head">Explore</li>${page("notes/", "โน้ตทั้งหมด")}${page("tags/", "แท็ก")}${page("sources/", "แหล่งข้อมูล")}</ul>
-<ul><li class="foot-head">About</li>${page("notes/how-to-write-notes-here", "วิธีจดโน้ต")}<li><a href="${BASE}index.xml" data-router-ignore>RSS</a></li><li><a href="${REPO}">ซอร์สบน GitHub</a></li></ul>
+<ul><li class="foot-head">สำรวจ (Explore)</li>${page("notes/", "โน้ตทั้งหมด")}${page("tags/", "แท็ก")}${page("sources/", "แหล่งข้อมูล")}</ul>
+<ul><li class="foot-head">เกี่ยวกับเว็บ (About)</li>${page("notes/how-to-write-notes-here", "วิธีจดโน้ต")}<li><a href="${BASE}index.xml" data-router-ignore>RSS</a></li><li><a href="${REPO}">ซอร์สบน GitHub</a></li></ul>
 </nav></div>
 <p class="foot-credit">สร้างด้วย <a href="https://quartz.jzhao.xyz/">Quartz</a> ดีไซน์ Tinysoy UI</p>`
 

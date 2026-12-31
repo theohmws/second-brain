@@ -1,5 +1,5 @@
 ---
-title: Modal to full page
+title: เปลี่ยน modal ซ้อนเป็นหน้าเต็ม (Modal to full page)
 aliases: [notes/เปลี่ยน modal ซ้อนเป็นหน้าเต็ม]
 tags: [ux-ui, มือถือ]
 ---

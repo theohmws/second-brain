@@ -1,5 +1,5 @@
 ---
-title: Security for small apps
+title: ความปลอดภัยของแอปเล็ก (Security for small apps)
 aliases: [notes/ความปลอดภัยของแอปเล็ก]
 tags: [ทำแอป, ความปลอดภัย]
 ---

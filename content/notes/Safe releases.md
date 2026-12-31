@@ -1,5 +1,5 @@
 ---
-title: Safe releases
+title: ปล่อยเวอร์ชันให้ปลอดภัย (Safe releases)
 aliases: [notes/ปล่อยเวอร์ชันให้ปลอดภัย]
 tags: [ทำแอป, deploy, vercel, github]
 ---

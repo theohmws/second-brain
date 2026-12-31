@@ -1,5 +1,5 @@
 ---
-title: Landing page and user updates
+title: หน้าขายและการบอกข่าวผู้ใช้ (Landing page and user updates)
 aliases: [notes/หน้าขายและการบอกข่าวผู้ใช้]
 tags: [ทำแอป, การสื่อสาร]
 ---

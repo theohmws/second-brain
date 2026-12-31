@@ -1,6 +1,5 @@
 ---
-title: English title
-aliases: [notes/ชื่อภาษาไทยสำหรับค้นหา]
+title: ชื่อไทย (English title)
 tags: []
 ---
 

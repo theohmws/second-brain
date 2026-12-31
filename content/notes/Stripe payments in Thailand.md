@@ -1,5 +1,5 @@
 ---
-title: Stripe payments in Thailand
+title: รับเงินผ่าน Stripe ในไทย (Stripe payments in Thailand)
 aliases: [notes/รับเงินผ่าน Stripe ในไทย]
 tags: [ทำแอป, stripe, รายได้]
 ---

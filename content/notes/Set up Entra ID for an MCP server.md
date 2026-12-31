@@ -1,5 +1,5 @@
 ---
-title: Set up Entra ID for an MCP server
+title: ตั้งค่า Entra ID ให้ MCP server (Set up Entra ID for an MCP server)
 aliases: [notes/ตั้งค่า Entra ID ให้ MCP server]
 tags: [mcp, entra-id, oauth]
 ---

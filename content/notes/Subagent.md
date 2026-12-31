@@ -1,5 +1,5 @@
 ---
-title: Subagent
+title: ผู้ช่วยย่อย (Subagent)
 tags: [แนวคิด, claude-code]
 ---
 

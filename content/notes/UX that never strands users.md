@@ -1,5 +1,5 @@
 ---
-title: UX that never strands users
+title: UX ที่ไม่ทิ้งผู้ใช้ไว้กลางทาง (UX that never strands users)
 aliases: [notes/UX ที่ไม่ทิ้งผู้ใช้ไว้กลางทาง]
 tags: [ux-ui, ทำแอป]
 ---
