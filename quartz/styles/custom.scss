@@ -1,0 +1,13 @@
+@use "./base.scss";
+
+// ภาษาไทยมีสระบนล่าง ต้องการระยะบรรทัดมากกว่าค่าเริ่มต้น
+article p,
+article li {
+  line-height: 1.85;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.4;
+}

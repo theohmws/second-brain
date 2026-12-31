@@ -1,0 +1,46 @@
+extends: default
+configuration:
+  pageTitle: สมองที่สอง
+  locale: th-TH
+  baseUrl: theohmws.github.io/second-brain
+  analytics: null
+  theme:
+    typography:
+      header: Anuphan
+      body: IBM Plex Sans Thai Looped
+      code: IBM Plex Mono
+    colors:
+      lightMode:
+        light: "#ffffff"
+        lightgray: "#e3e6e4"
+        gray: "#6d7672"
+        darkgray: "#333b38"
+        dark: "#13201b"
+        secondary: "#0b6b4f"
+        tertiary: "#d9572b"
+        highlight: rgba(11, 107, 79, 0.09)
+        textHighlight: "#ffe27a99"
+      darkMode:
+        light: "#111715"
+        lightgray: "#2b3431"
+        gray: "#8b9691"
+        darkgray: "#d3dad7"
+        dark: "#f1f5f3"
+        secondary: "#63cba6"
+        tertiary: "#ff9468"
+        highlight: rgba(99, 203, 166, 0.12)
+        textHighlight: "#8a6d0088"
+plugins:
+  - source: "@quartz-community/tag-list"
+    enabled: true
+  - source: "@quartz-community/note-properties"
+    options:
+      hidePropertiesView: true
+  - source: "@quartz-community/footer"
+    options:
+      links:
+        GitHub: null
+        Discord Community: null
+  - source: "@quartz-community/breadcrumbs"
+    options:
+      rootName: หน้าแรก
