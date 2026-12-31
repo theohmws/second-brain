@@ -120,13 +120,17 @@
   white-space: nowrap;
 }
 
-// ตราฝักถั่วหน้าชื่อเว็บ
-@mixin pod {
+// โลโก้ฝักสมองหน้าชื่อเว็บ
+@mixin logo {
   content: "";
-  width: 2.5rem;
-  height: 1.125rem;
-  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 36"><rect width="80" height="36" rx="18" fill="%23317a45"/><g fill="%23e9c85e"><circle cx="18" cy="18" r="11"/><circle cx="40" cy="18" r="11"/><circle cx="62" cy="18" r="11"/></g></svg>')
-    center / contain no-repeat;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: url("static/logo/mark-light.svg") center / contain no-repeat;
+
+  :root[saved-theme="dark"] & {
+    background-image: url("static/logo/mark-dark.svg");
+  }
 }
 
 // ---------- ตัวอักษร ภาษาไทยมีสระบนล่าง จึงต้องการระยะบรรทัดมากกว่าภาษาอังกฤษ ----------
@@ -203,7 +207,7 @@ a:focus-visible {
     color: var(--dark);
 
     &::before {
-      @include pod;
+      @include logo;
     }
   }
 }
@@ -558,7 +562,7 @@ footer {
     font-weight: 600;
 
     &::before {
-      @include pod;
+      @include logo;
     }
   }
 

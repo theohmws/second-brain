@@ -26,7 +26,7 @@ jobs:
         with:
           quartz-version: 5.6.0
           upload-pages-artifact: false
-      - run: node scripts/thai-search.mjs "$SITE" && node scripts/add-lessons.mjs "$SITE" && node scripts/footer.mjs "$SITE" && node scripts/titles.mjs "$SITE"
+      - run: node scripts/thai-search.mjs "$SITE" && node scripts/add-lessons.mjs "$SITE" && node scripts/footer.mjs "$SITE" && node scripts/titles.mjs "$SITE" && node scripts/icons.mjs "$SITE"
         env:
           SITE: ${{ steps.quartz.outputs.output }}
       - uses: actions/upload-pages-artifact@v5
