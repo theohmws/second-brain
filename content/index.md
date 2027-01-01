@@ -29,6 +29,7 @@ enableToc: false
 3. [[UX that never strands users]] ห้ามล้มเหลวเงียบ และให้เลือกแทนให้พิมพ์
 4. [[Mobile UX pitfalls]] รายการซ้ำ วันที่ผิด และเรื่องที่ต้องลองบน iPhone
 5. [[Modal to full page]] คำที่ควรรู้ และประโยคสั่งงานที่ใช้ซ้ำได้
+6. [[AI websites with their own look]] แยกเป็นทิศทาง ชิ้นส่วน และการเคลื่อนไหว
 
 ## สร้างและปล่อยแอป (Build and release)
 
